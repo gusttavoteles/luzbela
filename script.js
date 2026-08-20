@@ -37,6 +37,18 @@ burger.addEventListener("click", () => toggleMenu(!panel.classList.contains("ope
 scrim.addEventListener("click", () => toggleMenu(false));
 document.querySelectorAll("[data-nav-mobile]").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
 
+/* Fecha o menu mobile automaticamente se a tela crescer além do breakpoint
+   (ex: girar o tablet, ou redimensionar a janela) — evita ficar com o
+   scroll da página travado sem o menu estar visível */
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 900 && panel.classList.contains("open")) toggleMenu(false);
+});
+
+/* Fecha o menu mobile com a tecla Esc, por acessibilidade */
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && panel.classList.contains("open")) toggleMenu(false);
+});
+
 /* Nav ativa conforme a seção visível */
 const navLinks = document.querySelectorAll("[data-nav]");
 const sections = ["sobre","mostruario","localizacao","pagamento"].map(id => document.getElementById(id));
