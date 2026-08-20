@@ -52,6 +52,7 @@
 
 *{ box-sizing:border-box; margin:0; padding:0; }
 html{ scroll-behavior:smooth; }
+html, body{ width:100%; overflow-x:hidden; } /* trava qualquer estouro horizontal em telas pequenas */
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
@@ -256,7 +257,7 @@ nav.primary-nav a:hover::after, nav.primary-nav a.active::after{ width:100%; }
 }
 .hero-grid{
   display:grid;
-  grid-template-columns:1.1fr 0.9fr;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);
   align-items:center;
   gap:40px;
   width:100%;
@@ -335,7 +336,7 @@ section{ padding:var(--section-pad) 0; position:relative; }
    ========================================================================== */
 #sobre .about-grid{
   display:grid;
-  grid-template-columns:0.95fr 1.05fr;
+  grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);
   gap:64px;
   align-items:center;
 }
@@ -373,7 +374,7 @@ section{ padding:var(--section-pad) 0; position:relative; }
 .about-text p{ color:var(--text-soft-dk); margin-bottom:18px; }
 .about-text p:last-of-type{ margin-bottom:0; }
 
-.value-list{ display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:38px; }
+.value-list{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px; margin-top:38px; }
 .value-item{ display:flex; gap:14px; align-items:flex-start; }
 .value-item svg{ width:22px; height:22px; flex:none; color:var(--gold-deep); margin-top:2px; }
 .value-item h4{ font-family:var(--f-body); font-size:0.92rem; font-weight:500; margin-bottom:4px; }
@@ -400,10 +401,10 @@ section{ padding:var(--section-pad) 0; position:relative; }
 
 .showcase-grid{
   display:grid;
-  grid-template-columns:repeat(3, 1fr);
+  grid-template-columns:repeat(3, minmax(0,1fr));
   gap:22px;
 }
-@media (max-width:900px){ .showcase-grid{ grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:900px){ .showcase-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:560px){ .showcase-grid{ grid-template-columns:1fr; } }
 
 .showcase-item{
@@ -449,7 +450,7 @@ section{ padding:var(--section-pad) 0; position:relative; }
    ========================================================================== */
 #localizacao .loc-grid{
   display:grid;
-  grid-template-columns:0.9fr 1.1fr;
+  grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);
   gap:56px;
 }
 @media (max-width:900px){ #localizacao .loc-grid{ grid-template-columns:1fr; } }
@@ -480,10 +481,10 @@ section{ padding:var(--section-pad) 0; position:relative; }
    ========================================================================== */
 .pay-grid{
   display:grid;
-  grid-template-columns:repeat(4, 1fr);
+  grid-template-columns:repeat(4, minmax(0,1fr));
   gap:20px;
 }
-@media (max-width:900px){ .pay-grid{ grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:900px){ .pay-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:520px){ .pay-grid{ grid-template-columns:1fr; } }
 
 .pay-card{
@@ -530,7 +531,7 @@ footer{
 }
 .footer-grid{
   display:grid;
-  grid-template-columns:1.3fr 1fr 1fr;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);
   gap:48px;
   padding-bottom:44px;
   border-bottom:1px solid var(--line);
@@ -574,6 +575,89 @@ footer{
    ========================================================================== */
 .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
 .reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ==========================================================================
+   13. RESPONSIVIDADE — ajustes finos por tamanho de tela
+   ==========================================================================
+   O site já é fluido por padrão (usa clamp(), % e grid em quase tudo).
+   Esta seção só faz ajustes pontuais para telas pequenas: cabeçalho menos
+   apertado, hero mais curto no celular, áreas de toque confortáveis e
+   folga para a barra/notch de celulares com tela sem bordas.
+   ========================================================================== */
+
+/* ---- Tablet (até 900px): já reorganiza a maioria dos grids acima.
+   Aqui só afinamos espaçamentos gerais. ---- */
+@media (max-width:900px){
+  .hero-grid{ padding-top:104px; padding-bottom:48px; }
+  .lamp-wrap{ height:min(34vh, 300px); }
+  .section-head{ margin-bottom:40px; }
+}
+
+/* ---- Celulares (até 600px) ---- */
+@media (max-width:600px){
+  .nav-inner{ padding:16px var(--edge); }
+  .logo{ font-size:1.3rem; }
+  .logo span{ display:none; } /* esconde o "Iluminação" pequeno para não apertar o cabeçalho */
+
+  /* No cabeçalho, mantém só o ícone do WhatsApp (o texto some), já que o
+     botão flutuante cobre a versão com texto durante a rolagem */
+  .nav-cta .btn-gold.js-whatsapp{ padding:12px; gap:0; }
+  .nav-cta .btn-gold.js-whatsapp span{ display:none; }
+  .nav-cta{ gap:14px; }
+
+  .hero-grid{ padding-top:96px; padding-bottom:40px; }
+  .hero-copy p{ font-size:0.96rem; margin-bottom:28px; }
+  .hero-actions .btn{ flex:1 1 auto; justify-content:center; }
+  .lamp-wrap{ height:min(28vh, 240px); }
+
+  section{ padding:56px 0; }
+  .section-head p{ font-size:0.94rem; }
+
+  .info-card{ padding:24px 20px; }
+  .map-frame, .map-frame iframe{ min-height:300px; }
+
+  .pay-card{ padding:26px 20px; }
+
+  .filters{ gap:8px; }
+  .filter-btn{ padding:8px 16px; font-size:0.7rem; }
+
+  .mobile-panel a.btn-gold{ font-size:0.7rem; letter-spacing:0.08em; padding:14px 18px; }
+
+  .footer-bottom{ flex-direction:column; align-items:flex-start; gap:8px; }
+
+  .cta-final .btn-group .btn{ width:100%; justify-content:center; }
+}
+
+/* ---- Celulares bem pequenos (até 380px) ---- */
+@media (max-width:380px){
+  :root{ --edge:16px; }
+  .hero-copy h1{ font-size:2.3rem; }
+  .value-list{ gap:20px; }
+  .showcase-cap h4{ font-size:1.1rem; }
+}
+
+/* ---- Telas baixas em modo paisagem (celular deitado) ----
+   Evita que o hero fique maior que a tela e esconda o conteúdo. */
+@media (max-height:480px) and (orientation:landscape){
+  .hero{ min-height:auto; padding-top:90px; padding-bottom:24px; }
+  .lamp-wrap{ display:none; }
+  .scroll-cue{ display:none; }
+}
+
+/* ---- Áreas de toque confortáveis em qualquer tela sensível ao toque ---- */
+@media (hover:none) and (pointer:coarse){
+  .btn, .filter-btn, .burger, nav.primary-nav a{ min-height:40px; }
+  .socials a{ width:40px; height:40px; }
+}
+
+/* ---- Folga para notch / barra de gestos (iPhone e Android modernos) ---- */
+.whatsapp-float{
+  right:max(24px, env(safe-area-inset-right));
+  bottom:max(24px, env(safe-area-inset-bottom));
+}
+.mobile-panel{
+  padding-bottom:max(40px, env(safe-area-inset-bottom));
+}
 
 /* utilitário de foco visível */
 a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
